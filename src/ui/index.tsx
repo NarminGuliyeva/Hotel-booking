@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { BookingData, DailySelection, Step1Form } from "../types/booking";
-import { getFormattedDate } from '../utils/dateFormat';
+// import { getFormattedDate } from '../utils/dateFormat';
 import Step1 from "./step1";
 
 type Props = {}
