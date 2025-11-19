@@ -28,10 +28,11 @@ export default function Step1({ onNext }: Props) {
     const selectedCountry = watch("citizenship");
 
     const destinationsData = selectedCountry
-        ? (hotels[selectedCountry as CountryName] || []).map((hotel: Hotel) => {
+        ? (hotels[selectedCountry as keyof typeof hotels] || []).map((hotel: any) => {
             return { label: hotel.name, value: hotel.id }
         })
         : [];
+
 
 
     useEffect(() => {

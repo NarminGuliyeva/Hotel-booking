@@ -1,58 +1,60 @@
 import { useState } from "react";
-import type { BookingData, DailySelection, Step1Form } from "../types/booking";
-// import { getFormattedDate } from '../utils/dateFormat';
+import type { BookingData, DailySelection, Step1Form, Step2Form } from "../types/booking";
 import Step1 from "./step1";
-
-type Props = {}
+import Step2 from "./step2";
+import { getFormattedDate } from "../utils/dateFormat";
+import Summary from "./step3";
 
 const initialBookingData: BookingData = {
-    citizenship: "",
+    citizenship: "UAE",
     startDate: "",
-    numberOfDays: 1,
+    numberOfDays: 7,
     destination: "",
     boardType: "NB",
     dailySelections: [],
 };
 
-const MainBooking = (props: Props) => {
+const MainBooking = () => {
     const [currentStep, setCurrentStep] = useState<number>(1);
     const [bookingData, setBookingData] = useState<BookingData>(initialBookingData);
 
     const handleNextFromStep1 = (data: Step1Form) => {
+        const newDailySelections = Array.from({ length: data.numberOfDays }, (_, index): DailySelection => {
+            const currentDate = getFormattedDate(data.startDate, index);
 
-        // const newDailySelections = Array.from({ length: data.numberOfDays }, (_, index): DailySelection => {
-        //     const date = new Date(data.startDate);
+            return {
+                day: index + 1,
+                date: currentDate,
+                selectedLunch: "",
+                selectedDinner: "",
+            };
+        });
 
-        //     const currentDate = getFormattedDate(data.startDate, index);
-
-        //     return {
-        //         day: index + 1,
-        //         date: currentDate,
-        //         selectedLunch: "",
-        //         selectedDinner: "",
-        //     };
-        // });
-
-        // setBookingData({
-        //     ...data,
-        //     dailySelections: newDailySelections
-        // });
+        setBookingData({
+            ...data,
+            dailySelections: newDailySelections
+        });
         setCurrentStep(2);
+    };
+
+    const handleNextFromStep2 = (data: Step2Form) => {
+        setBookingData(prevData => ({
+            ...prevData,
+            dailySelections: data.dailySelections,
+        }));
+        setCurrentStep(3);
     };
     const renderStep = () => {
         switch (currentStep) {
             case 1:
                 return <Step1 onNext={handleNextFromStep1} />;
             case 2:
-                return <Step2 
-                bookingData={bookingData} 
-                // onNext={handleNextFromStep2} 
-                onBack={() => setCurrentStep(1)}
-                 />;
-                // return <div>Step 2: Daily Configuration (Qurulur...)</div>;
+                return <Step2
+                    bookingData={bookingData}
+                    onNext={handleNextFromStep2}
+                />;
             case 3:
-                // return <Summary bookingData={bookingData} />;
-                return <div>Step 3: Summary & Price (Qurulur...)</div>;
+                return <Summary bookingData={bookingData} />;
             default:
                 return <div>Xəta: Naməlum addım</div>;
         }

@@ -1,0 +1,99 @@
+.summaryGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+.section {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+.sectionTitle {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+.dailyTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.dailyTable th, .dailyTable td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.dailyTable th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+.priceCell {
+    background-color: #eafaea; 
+}
+
+.priceTotal {
+    font-weight: bold;
+    background-color: #fff3cd; 
+}
+
+.colDay { width: 5%; }
+.colDate { width: 10%; }
+.colHotel { width: 15%; }
+.colMeal { width: 25%; }
+.colTotal { width: 20%; }
+
+.calculationGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+.breakdownItem {
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.breakdownItem h4 {
+    margin: 0;
+    font-size: 1em;
+    color: #555;
+}
+
+.totalValue {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #007bff; /* Mavi rəng */
+}
+
+.breakdownGrandTotal {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.breakdownGrandTotal h3 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.grandTotalValue {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #28a745; /* Yaşıl rəng */
+}

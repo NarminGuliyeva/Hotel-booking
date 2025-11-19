@@ -9,20 +9,20 @@ export interface Step1Form {
 
 export interface DailySelection {
     day: number;
-    date: string; // Gündəlik tarix
-    selectedLunch: number | string; // Seçilmiş nahar ID-si
-    selectedDinner: number | string; // Seçilmiş şam yeməyi ID-si
+    date: string; 
+    selectedLunch: number | string;
+    selectedDinner: number | string; 
 }
 
 export interface Step2Form {
     dailySelections: {
+        day: number;
         date: string;
         selectedLunch: number | string;
         selectedDinner: number | string;
     }[];
 }
 
-// Ümumi Booking State (Bütün addımların datası)
 export interface BookingData extends Step1Form {
     dailySelections: DailySelection[];
 }

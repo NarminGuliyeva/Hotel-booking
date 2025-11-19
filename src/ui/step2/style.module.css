@@ -1,0 +1,23 @@
+/* src/components/style.module.css */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.table th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+/* Sütun enlərini tənzimləyin */
+.colDay { width: 60px; }
+.colDate { width: 120px; }
+.colLunch, .colDinner { width: 200px; }
