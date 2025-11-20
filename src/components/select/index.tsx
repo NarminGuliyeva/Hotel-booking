@@ -4,8 +4,9 @@ import "rsuite/dist/rsuite.min.css";
 
 interface Props extends ControllerRenderProps {
     data: Array<{ label: string; value: string | number }>;
+    disabled?: boolean;
 }
-const Select = ({ data, value, onChange, onBlur }: Props) => (
+const Select = ({ data, value, onChange, onBlur, disabled }: Props) => (
     <VStack>
         <SelectPicker
             data={data}
@@ -15,6 +16,7 @@ const Select = ({ data, value, onChange, onBlur }: Props) => (
 
             onChange={onChange}
             onBlur={onBlur}
+            disabled={disabled}
         />
     </VStack>
 );

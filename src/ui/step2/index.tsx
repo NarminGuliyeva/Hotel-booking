@@ -1,4 +1,4 @@
-import { useForm, useFieldArray, Controller } from 'react-hook-form';
+import { useForm, useFieldArray, Controller, type UseFormReturn, useWatch } from 'react-hook-form';
 import { Button } from 'rsuite';
 import styles from './style.module.css';
 import type { BookingData, Step2Form } from '../../types/booking';
@@ -10,8 +10,65 @@ interface Props {
     onNext: (data: Step2Form) => void;
 }
 
+const MealSelectionCell = ({
+    rowIndex,
+    mealType,
+    boardType,
+    lunchOptions,
+    dinnerOptions,
+    control
+}: {
+    rowIndex: number,
+    mealType: 'lunch' | 'dinner',
+    boardType: BookingData['boardType'],
+    lunchOptions: any[],
+    dinnerOptions: any[],
+    control: UseFormReturn<Step2Form>['control']
+}) => {
+    // 1. useWatch ilə cari sətir dəyərlərini izləyirik
+    const currentDaySelections = useWatch({
+        control,
+        name: `dailySelections.${rowIndex}`
+    });
 
-export default function Step2({ bookingData, onNext}: Props) {
+    const fieldName = `dailySelections.${rowIndex}.selected${mealType === 'lunch' ? 'Lunch' : 'Dinner'}`;
+    const mealOptions = mealType === 'lunch' ? lunchOptions : dinnerOptions;
+
+    // Digər yeməyin dəyərini `useWatch`-dan gələn dəyərə əsasən təyin edirik
+    const otherMealValue = mealType === 'lunch'
+        ? currentDaySelections?.selectedDinner
+        : currentDaySelections?.selectedLunch;
+
+    let isDisabled = false;
+
+    if (boardType === 'NB') {
+        // NB: Hər ikisi deaktiv
+        isDisabled = true;
+    } else if (boardType === 'HB') {
+        // HB: Qarşılıqlı istisna - əgər digəri seçilibsə, disabled et
+        if (otherMealValue) {
+            isDisabled = true;
+        }
+    }
+    // FB: Disabled deyil (isDisabled = false)
+
+    return (
+        <Controller
+            name={fieldName as keyof Step2Form}
+            control={control}
+            render={({ field }) => (
+                <Select
+                    data={mealOptions.map((meal: any) => ({ label: meal.name, value: meal.id }))}
+                    {...field}
+                    value={field.value || null}
+                    disabled={isDisabled}
+                />
+            )}
+        />
+    );
+};
+
+export default function Step2({ bookingData, onNext }: Props) {
     const { boardType, citizenship, dailySelections } = bookingData;
     const { control, handleSubmit, watch } = useForm<Step2Form>({
         defaultValues: {
@@ -36,39 +93,39 @@ export default function Step2({ bookingData, onNext}: Props) {
 
     if (!citizenship) return <div>Please complete Step 1 correctly.</div>;
 
-    const MealSelectionCell = ({ rowIndex, mealType }: { rowIndex: number, mealType: 'lunch' | 'dinner' }) => {
-        const fieldName = `dailySelections.${rowIndex}.selected${mealType === 'lunch' ? 'Lunch' : 'Dinner'}`;
-        const mealOptions = mealType === 'lunch' ? lunchOptions : dinnerOptions;
+    // const MealSelectionCell = ({ rowIndex, mealType }: { rowIndex: number, mealType: 'lunch' | 'dinner' }) => {
+    //     const fieldName = `dailySelections.${rowIndex}.selected${mealType === 'lunch' ? 'Lunch' : 'Dinner'}`;
+    //     const mealOptions = mealType === 'lunch' ? lunchOptions : dinnerOptions;
 
-        const currentDaySelections = watchedDailySelections[rowIndex];
-        const otherMealValue = mealType === 'lunch'
-            ? currentDaySelections?.selectedDinner
-            : currentDaySelections?.selectedLunch;
+    //     const currentDaySelections = watchedDailySelections[rowIndex];
+    //     const otherMealValue = mealType === 'lunch'
+    //         ? currentDaySelections?.selectedDinner
+    //         : currentDaySelections?.selectedLunch;
 
-        let isDisabled = false;
-        if (boardType === 'NB') {
-            isDisabled = true;
-        } else if (boardType === 'HB') {
-            if (otherMealValue) {
-                isDisabled = true;
-            }
-        }
+    //     let isDisabled = false;
+    //     if (boardType === 'NB') {
+    //         isDisabled = true;
+    //     } else if (boardType === 'HB') {
+    //         if (otherMealValue) {
+    //             isDisabled = true;
+    //         }
+    //     }
 
-        return (
-            <Controller
-                name={fieldName as keyof Step2Form}
-                control={control}
-                render={({ field }) => (
-                    <Select
-                        data={mealOptions.map((meal: any) => ({ label: meal.name, value: meal.id }))}
-                        {...field}
-                        value={field.value || null}
-                        disabled={isDisabled}
-                    />
-                )}
-            />
-        );
-    };
+    //     return (
+    //         <Controller
+    //             name={fieldName as keyof Step2Form}
+    //             control={control}
+    //             render={({ field }) => (
+    //                 <Select
+    //                     data={mealOptions.map((meal: any) => ({ label: meal.name, value: meal.id }))}
+    //                     {...field}
+    //                     value={field.value || null}
+    //                     disabled={isDisabled}
+    //                 />
+    //             )}
+    //         />
+    //     );
+    // };
 
     return (
         <div className={styles.container}>
@@ -92,11 +149,24 @@ export default function Step2({ bookingData, onNext}: Props) {
                                     <td>{field.day}</td>
                                     <td>{field.date}</td>
                                     <td>
-                                        <MealSelectionCell rowIndex={index} mealType="lunch" />
+                                        <MealSelectionCell
+                                            rowIndex={index}
+                                            mealType="lunch"
+                                            boardType={boardType}
+                                            lunchOptions={lunchOptions}
+                                            dinnerOptions={dinnerOptions}
+                                            control={control}
+                                        />
                                     </td>
                                     <td>
-                                        <MealSelectionCell rowIndex={index} mealType="dinner" />
-                                    </td>
+                                        <MealSelectionCell
+                                            rowIndex={index}
+                                            mealType="dinner"
+                                            boardType={boardType}
+                                            lunchOptions={lunchOptions}
+                                            dinnerOptions={dinnerOptions}
+                                            control={control}
+                                        />                                  </td>
                                 </tr>
                             ))}
                         </tbody>
