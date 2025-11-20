@@ -3,24 +3,27 @@ import styles from "./style.module.css";
 import type { Step1Form } from "../../types/booking";
 import Select from "../../components/select";
 import { boardTypes, countries, hotels } from "../../data/data";
-import { useEffect } from "react";
 import DatePickerComponent from "../../components/date-picker";
 import { Radio, RadioGroup } from "rsuite";
 
 interface Props {
+    initialData?: Step1Form;
     onNext: (data: Step1Form) => void;
 }
 
-export default function Step1({ onNext }: Props) {
-    const { control, handleSubmit, watch, setValue } = useForm<Step1Form>({
+export default function Step1({ onNext, initialData }: Props) {
+    const { control, handleSubmit, watch, formState } = useForm<Step1Form>({
         defaultValues: {
-            citizenship: "",
-            startDate: "",
-            numberOfDays: 1,
-            destination: "",
-            boardType: "FB"
-        }
+            citizenship: initialData?.citizenship || null as any,
+            startDate: initialData?.startDate || null as any,
+            numberOfDays: initialData?.numberOfDays || 1,
+            destination: initialData?.destination || null as any,
+            boardType: initialData?.boardType || "FB"
+        },
+        mode: "onChange",
     });
+
+    const { isValid } = formState;
     const countriesData = countries.map(country => {
         return { label: country.name, value: country.name }
     })
@@ -35,14 +38,16 @@ export default function Step1({ onNext }: Props) {
 
 
 
-    useEffect(() => {
-        setValue("destination", "");
-    }, [selectedCountry, setValue]);
+    // useEffect(() => {
+    //     setValue("destination", "");
+    // }, [selectedCountry, setValue]);
 
 
     const onSubmit = (data: Step1Form) => {
         onNext(data)
     };
+
+
 
     return (
         <div className={styles.container}>
@@ -93,7 +98,8 @@ export default function Step1({ onNext }: Props) {
                         control={control}
                         rules={{ required: true, min: 1 }}
                         render={({ field }) => (
-                            <input type="number" min="1" {...field} value={field.value.toString()} className={styles.input} />
+                            <input type="number" min="1" {...field} value={field.value.toString()} className={styles.input}
+                            onWheel={(e) => (e.target as HTMLElement).blur()} />
                         )}
                     />
                 </div>
@@ -121,7 +127,7 @@ export default function Step1({ onNext }: Props) {
                         )}
                     />
                 </div>
-                <button className={styles.nextBtn} type="submit">
+                <button className={styles.nextBtn} type="submit" disabled={!isValid}>
                     Next
                 </button>
 

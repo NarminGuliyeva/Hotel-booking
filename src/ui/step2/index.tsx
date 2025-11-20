@@ -1,5 +1,4 @@
 import { useForm, useFieldArray, Controller, type UseFormReturn, useWatch } from 'react-hook-form';
-import { Button } from 'rsuite';
 import styles from './style.module.css';
 import type { BookingData, Step2Form } from '../../types/booking';
 import { meals } from '../../data/data';
@@ -8,6 +7,7 @@ import Select from '../../components/select';
 interface Props {
     bookingData: BookingData;
     onNext: (data: Step2Form) => void;
+    onBack: () => void;
 }
 
 const MealSelectionCell = ({
@@ -25,7 +25,6 @@ const MealSelectionCell = ({
     dinnerOptions: any[],
     control: UseFormReturn<Step2Form>['control']
 }) => {
-    // 1. useWatch ilə cari sətir dəyərlərini izləyirik
     const currentDaySelections = useWatch({
         control,
         name: `dailySelections.${rowIndex}`
@@ -34,7 +33,6 @@ const MealSelectionCell = ({
     const fieldName = `dailySelections.${rowIndex}.selected${mealType === 'lunch' ? 'Lunch' : 'Dinner'}`;
     const mealOptions = mealType === 'lunch' ? lunchOptions : dinnerOptions;
 
-    // Digər yeməyin dəyərini `useWatch`-dan gələn dəyərə əsasən təyin edirik
     const otherMealValue = mealType === 'lunch'
         ? currentDaySelections?.selectedDinner
         : currentDaySelections?.selectedLunch;
@@ -42,16 +40,12 @@ const MealSelectionCell = ({
     let isDisabled = false;
 
     if (boardType === 'NB') {
-        // NB: Hər ikisi deaktiv
         isDisabled = true;
     } else if (boardType === 'HB') {
-        // HB: Qarşılıqlı istisna - əgər digəri seçilibsə, disabled et
         if (otherMealValue) {
             isDisabled = true;
         }
     }
-    // FB: Disabled deyil (isDisabled = false)
-
     return (
         <Controller
             name={fieldName as keyof Step2Form}
@@ -68,9 +62,9 @@ const MealSelectionCell = ({
     );
 };
 
-export default function Step2({ bookingData, onNext }: Props) {
+export default function Step2({ bookingData, onNext, onBack }: Props) {
     const { boardType, citizenship, dailySelections } = bookingData;
-    const { control, handleSubmit, watch } = useForm<Step2Form>({
+    const { control, handleSubmit } = useForm<Step2Form>({
         defaultValues: {
             dailySelections: dailySelections,
         },
@@ -84,56 +78,19 @@ export default function Step2({ bookingData, onNext }: Props) {
     const mealsOptions = meals[citizenship as keyof typeof meals];
     const dinnerOptions = mealsOptions["dinner"]
     const lunchOptions = mealsOptions["lunch"]
-    const watchedDailySelections = watch("dailySelections");
+    // const watchedDailySelections = watch("dailySelections");
 
 
     const onSubmit = (data: Step2Form) => {
         onNext(data);
     };
 
-    if (!citizenship) return <div>Please complete Step 1 correctly.</div>;
-
-    // const MealSelectionCell = ({ rowIndex, mealType }: { rowIndex: number, mealType: 'lunch' | 'dinner' }) => {
-    //     const fieldName = `dailySelections.${rowIndex}.selected${mealType === 'lunch' ? 'Lunch' : 'Dinner'}`;
-    //     const mealOptions = mealType === 'lunch' ? lunchOptions : dinnerOptions;
-
-    //     const currentDaySelections = watchedDailySelections[rowIndex];
-    //     const otherMealValue = mealType === 'lunch'
-    //         ? currentDaySelections?.selectedDinner
-    //         : currentDaySelections?.selectedLunch;
-
-    //     let isDisabled = false;
-    //     if (boardType === 'NB') {
-    //         isDisabled = true;
-    //     } else if (boardType === 'HB') {
-    //         if (otherMealValue) {
-    //             isDisabled = true;
-    //         }
-    //     }
-
-    //     return (
-    //         <Controller
-    //             name={fieldName as keyof Step2Form}
-    //             control={control}
-    //             render={({ field }) => (
-    //                 <Select
-    //                     data={mealOptions.map((meal: any) => ({ label: meal.name, value: meal.id }))}
-    //                     {...field}
-    //                     value={field.value || null}
-    //                     disabled={isDisabled}
-    //                 />
-    //             )}
-    //         />
-    //     );
-    // };
-
     return (
-        <div className={styles.container}>
+        <div className={styles.table_container}>
             <h2 className={styles.title}>Step 2: Daily Configuration</h2>
-            <div className={styles.container}>
-                <h2 className={styles.title}>Step 2: Daily Configuration (Table Structure)</h2>
 
-                <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div className={styles.tableContainer}>
                     <table className={styles.table}>
                         <thead>
                             <tr>
@@ -171,12 +128,13 @@ export default function Step2({ bookingData, onNext }: Props) {
                             ))}
                         </tbody>
                     </table>
+                </div>
 
-                    <div className={styles.actions}>
-                        <Button appearance="primary" type="submit">Next</Button>
-                    </div>
-                </form>
-            </div>
+                <div className={styles.actions}>
+                    <button type="button" onClick={onBack}>Prev</button>
+                    <button type="submit">Next</button>
+                </div>
+            </form>
         </div>
     );
 }

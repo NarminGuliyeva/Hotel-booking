@@ -72,8 +72,7 @@ export default function Summary({ bookingData }: Props) {
                 <div className={styles.summaryGrid}>
                     <p><b>Citizenship:</b> {citizenship}</p>
                     <p><b>Destination Hotel:</b> {hotel?.name}</p>
-                    <p><b>Start Date:</b> {startDate}</p>
-                    <p><b>Duration:</b> {numberOfDays} days</p>
+                    <p><b>Start Date:</b> {startDate} ({numberOfDays} days)</p>
                     <p><b>Board Type:</b> {boardType} ({boardTypeName})</p>
                 </div>
             </div>
@@ -81,57 +80,59 @@ export default function Summary({ bookingData }: Props) {
 
             <div className={styles.section}>
                 <h3 className={styles.sectionTitle}>2. Daily Selections</h3>
-                <table className={styles.dailyTable}>
-                    <thead>
-                        <tr>
-                            <th className={styles.colDay}>Day</th>
-                            <th className={styles.colDate}>Date</th>
-                            <th className={styles.colHotel}>Hotel Price (AZN)</th>
-                            <th className={styles.colMeal}>Lunch (AZN)</th>
-                            <th className={styles.colMeal}>Dinner (AZN)</th>
-                            <th className={styles.colTotal}>Daily Total (AZN)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {detailedSelections.map((day) => (
-                            <tr key={day.day}>
-                                <td>{day.day}</td>
-                                <td>{day.date}</td>
-                                <td className={styles.priceCell}>$ {hotel?.price.toFixed(2)}</td>
-                                <td>
-                                    {day.lunchName} {day.lunchCost > 0 ? `($${day.lunchCost.toFixed(2)})` : ''}
-                                </td>
-                                <td>
-                                    {day.dinnerName} {day.dinnerCost > 0 ? `($${day.dinnerCost.toFixed(2)})` : ''}
-                                </td>
-                                <td className={styles.priceTotal}>$ {day.dailyTotal?.toFixed(2)}</td>
+                <div className={styles.tableWrapper}>
+                    <table className={styles.dailyTable}>
+                        <thead>
+                            <tr>
+                                <th className={styles.colDay}>Day</th>
+                                <th className={styles.colDate}>Date</th>
+                                <th className={styles.colHotel}>Hotel Price</th>
+                                <th className={styles.colMeal}>Lunch</th>
+                                <th className={styles.colMeal}>Dinner</th>
+                                <th className={styles.colTotal}>Daily Total</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {detailedSelections.map((day) => (
+                                <tr key={day.day}>
+                                    <td>{day.day}</td>
+                                    <td>{day.date}</td>
+                                    <td className={styles.priceCell}>$ {hotel?.price.toFixed(2)}</td>
+                                    <td>
+                                        {day.lunchName} {day.lunchCost > 0 ? `($${day.lunchCost.toFixed(2)})` : ''}
+                                    </td>
+                                    <td>
+                                        {day.dinnerName} {day.dinnerCost > 0 ? `($${day.dinnerCost.toFixed(2)})` : ''}
+                                    </td>
+                                    <td className={styles.priceTotal}>$ {day.dailyTotal?.toFixed(2)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
 
             <div className={styles.section}>
-                    <h3 className={styles.sectionTitle}>3. Total Price Calculation</h3>
-                    <div className={styles.calculationGrid}>
-                        <div className={styles.breakdownItem}>
-                            <h4>Total Hotel Cost (for {totalDays} days):</h4>
-                            <p className={styles.totalValue}>$ {totalHotelCost.toFixed(2)}</p>
-                        </div>
+                <h3 className={styles.sectionTitle}>3. Total Price Calculation</h3>
+                <div className={styles.calculationGrid}>
+                    <div className={styles.breakdownItem}>
+                        <h4>Total Hotel Cost (for {totalDays} days):</h4>
+                        <p className={styles.totalValue}>$ {totalHotelCost.toFixed(2)}</p>
+                    </div>
 
-                        <div className={styles.breakdownItem}>
-                            <h4>Total Selected Meal Cost:</h4>
-                            <p className={styles.totalValue}>$ {totalMealCost.toFixed(2)}</p>
-                        </div>
+                    <div className={styles.breakdownItem}>
+                        <h4>Total Selected Meal Cost:</h4>
+                        <p className={styles.totalValue}>$ {totalMealCost.toFixed(2)}</p>
+                    </div>
 
-                        <div className={styles.breakdownGrandTotal}>
-                            <h3>GRAND TOTAL (Hotel + Meals):</h3>
-                            <p className={styles.grandTotalValue}>$ {grandTotal.toFixed(2)}</p>
-                        </div>
+                    <div className={styles.breakdownGrandTotal}>
+                        <h3>GRAND TOTAL (Hotel + Meals):</h3>
+                        <p className={styles.grandTotalValue}>$ {grandTotal.toFixed(2)}</p>
                     </div>
                 </div>
-
             </div>
-            );
+
+        </div>
+    );
 }
