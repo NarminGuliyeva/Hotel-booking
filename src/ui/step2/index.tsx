@@ -64,7 +64,7 @@ const MealSelectionCell = ({
 
 export default function Step2({ bookingData, onNext, onBack }: Props) {
     const { boardType, citizenship, dailySelections } = bookingData;
-    const { control, handleSubmit } = useForm<Step2Form>({
+    const { control, handleSubmit, getValues } = useForm<Step2Form>({
         defaultValues: {
             dailySelections: dailySelections,
         },
@@ -83,6 +83,11 @@ export default function Step2({ bookingData, onNext, onBack }: Props) {
 
     const onSubmit = (data: Step2Form) => {
         onNext(data);
+    };
+
+    const handleBack = () => {
+        const currentData = getValues();
+        onNext(currentData);
     };
 
     return (
@@ -131,7 +136,12 @@ export default function Step2({ bookingData, onNext, onBack }: Props) {
                 </div>
 
                 <div className={styles.actions}>
-                    <button type="button" onClick={onBack}>Prev</button>
+                    <button type="button" onClick={() => {
+                        const currentData = getValues();
+                        onNext(currentData);
+                        onBack(); 
+
+                    }}>Prev</button>
                     <button type="submit">Next</button>
                 </div>
             </form>

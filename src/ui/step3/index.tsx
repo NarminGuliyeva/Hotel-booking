@@ -4,6 +4,8 @@ import styles from './style.module.css';
 
 interface Props {
     bookingData: BookingData;
+    onBack: () => void;
+    onConfirm: () => void;
 }
 
 const getHotel = (destinationId: string | number, citizenship: string) => {
@@ -26,7 +28,7 @@ const getMealDetails = (id: number | string, citizenship: string, mealType: 'lun
 
 
 
-export default function Summary({ bookingData }: Props) {
+export default function Summary({ bookingData, onBack, onConfirm }: Props) {
     const {
         citizenship,
         startDate,
@@ -131,6 +133,15 @@ export default function Summary({ bookingData }: Props) {
                         <p className={styles.grandTotalValue}>$ {grandTotal.toFixed(2)}</p>
                     </div>
                 </div>
+            </div>
+
+            <div className={styles.actions}>
+                <button type="button" onClick={onBack}>
+                    Prev
+                </button>
+                <button type="button" className={styles.confirmButton} onClick={onConfirm}>
+                    Confirm
+                </button>
             </div>
 
         </div>
