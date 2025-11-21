@@ -85,11 +85,6 @@ export default function Step2({ bookingData, onNext, onBack }: Props) {
         onNext(data);
     };
 
-    const handleBack = () => {
-        const currentData = getValues();
-        onNext(currentData);
-    };
-
     return (
         <div className={styles.table_container}>
             <h2 className={styles.title}>Step 2: Daily Configuration</h2>

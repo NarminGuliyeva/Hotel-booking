@@ -29,6 +29,7 @@
     align-items: center;
     justify-content: center;
     background-color: #f1ecec;
+    overflow: auto;
 }
 
 @media (max-width: 1200px) {
